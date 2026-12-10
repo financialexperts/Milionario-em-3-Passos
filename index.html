@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Milionário em 3 passos - Financial Experts</title>
-<meta name="description" content="Se torne um milionário em 3 passos: troque uma marca, diminua um hábito e corte um gasto recorrente. Preencha a folha com os seus números e veja quanto a sua economia mensal vira até os 65 anos.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Se torne um milionário em 3 passos: troque uma marca, diminua um hábito e cancele um gasto. Preencha a folha com os seus números e veja quanto a sua economia mensal vira até você se aposentar.">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7FA" id="meta-theme-color">
 <link rel="icon" type="image/png" href="frontend/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
     <div class="pintro__text">
       <p class="card__kicker intro__tag"><span data-icon="moedas"></span>Planilha do milionário</p>
       <h1 id="pintro-title">Se torne um milionário em 3 passos</h1>
-      <p class="intro__lead">Trocas pequenas no dia a dia, investidas mês a mês até os 65 anos, viram muito dinheiro. Escolha uma marca para trocar, um hábito para diminuir e um gasto recorrente para cortar, e preencha cada etapa com os seus números.</p>
+      <p class="intro__lead">Trocas pequenas no dia a dia, investidas mês a mês até você se aposentar, viram muito dinheiro. Escolha uma marca para trocar, um hábito para diminuir e um gasto para cancelar, e preencha cada etapa com os seus números.</p>
     </div>
 
     <!-- as 3 etapas: cada uma leva até o cartão dela -->
@@ -68,20 +68,21 @@
     </div>
   </section>
 
-  <!-- como preencher, em 3 passos (a taxa, nos data-taxa, vem do
-       backend/js/etapas.js) -->
+  <!-- como preencher, em 3 passos (a idade de se aposentar, nos
+       data-limite, e a taxa, nos data-taxa, acompanham o que o aluno
+       escreve: sheet-view.js) -->
   <ol class="phow" aria-label="Como preencher">
     <li class="phow__step fx">
       <span class="itile itile--amber" data-icon="relogio"></span>
-      <div><p class="phow__title">Até os 65 anos</p><p class="phow__text">Escreva a sua idade: a folha calcula quanto falta para os 65 anos, o tempo que o seu dinheiro fica investido.</p></div>
+      <div><p class="phow__title">Quando você pretende se aposentar</p><p class="phow__text">Escreva a sua idade e com quantos anos pretende se aposentar: a folha calcula quanto falta, o tempo que o seu dinheiro fica investido.</p></div>
     </li>
     <li class="phow__step fx">
       <span class="itile itile--violet" data-icon="lista"></span>
-      <div><p class="phow__title">As 3 etapas</p><p class="phow__text">Os produtos (e quanto você usa deles por mês), o hábito (quantas vezes por semana hoje e depois) e o gasto que você vai cancelar, com os preços de hoje.</p></div>
+      <div><p class="phow__title">As 3 etapas</p><p class="phow__text">Os produtos (e quanto você usa deles por mês), o hábito (quantas vezes por mês hoje e depois) e o gasto que você vai cancelar, com os preços de hoje.</p></div>
     </li>
     <li class="phow__step fx">
       <span class="itile itile--green" data-icon="calculadora"></span>
-      <div><p class="phow__title">As economias</p><p class="phow__text">Tudo é calculado sozinho enquanto você digita, nos <strong>campos verdes</strong>: quanto cada etapa economiza por mês (o seu aporte mensal) e quanto ele vira até os 65 anos, a <span data-taxa>10%</span> ao ano.</p></div>
+      <div><p class="phow__title">As economias</p><p class="phow__text">Tudo é calculado sozinho enquanto você digita, nos <strong>campos verdes</strong>: quanto cada etapa economiza por mês (o seu aporte mensal) e quanto ele vira até os <span data-limite>65</span> anos, a <span data-taxa>10%</span> ao ano.</p></div>
     </li>
   </ol>
 
@@ -115,14 +116,15 @@
       </div>
     </div>
 
-    <!-- quanto falta pros 65 anos e a taxa de juros (sheet-view.js monta) -->
+    <!-- quando o aluno pretende se aposentar, quanto falta e a taxa de juros
+         (sheet-view.js monta) -->
     <section class="card pprazo" id="p-prazo" aria-labelledby="pprazo-title"></section>
 
     <!-- as 3 etapas da folha (sheet-view.js monta) -->
     <div class="etapas" id="p-etapas"></div>
 
-    <!-- o valor total economizado: a soma do que as 3 etapas viram até os
-         65 anos (a folha calcula) -->
+    <!-- o valor total economizado: a soma do que as 3 etapas viram até a
+         aposentadoria (a folha calcula) -->
     <section class="card ptotal" id="p-total" aria-label="Valor total economizado"></section>
 
     <div class="actions actions--end">

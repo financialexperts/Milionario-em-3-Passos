@@ -1,8 +1,8 @@
 # Milionário em 3 passos
 
-A folha **"Se torne um milionário em 3 passos"** para o aluno preencher, na tela, com os números dele: trocar uma marca, diminuir um hábito e diminuir um gasto recorrente. Tudo é calculado sozinho, enquanto o aluno digita: a **economia mensal** de cada etapa sai dos números que ele escreve, vira um **aporte mensal**, e a folha calcula quanto ele vira investido a **10% ao ano** até os **65 anos** (a mesma conta da Calculadora Financeira). O valor total é a soma das 3 etapas.
+A folha **"Se torne um milionário em 3 passos"** para o aluno preencher, na tela, com os números dele: trocar uma marca, diminuir um hábito e cancelar um gasto. Tudo é calculado sozinho, enquanto o aluno digita: a **economia mensal** de cada etapa sai dos números que ele escreve, vira um **aporte mensal**, e a folha calcula quanto ele vira investido à **taxa de juros** (10% ao ano, se o aluno não mudar) até a **idade em que ele pretende se aposentar** (65 anos, se ele não mudar), com a mesma conta da Calculadora Financeira. O valor total é a soma das 3 etapas. O tempo da folha é sempre o **mês**: o consumo, a frequência do hábito, a economia e o aporte são todos por mês.
 
-- **A folha** (`index.html`): a idade (e quanto falta pros 65 anos), as 3 etapas da folha original, cada uma num cartão, e o valor total economizado no fim. Veja [A folha](#a-folha).
+- **A folha** (`index.html`): a idade, a idade para se aposentar e a taxa (e quanto tempo falta até lá), as 3 etapas da folha original, cada uma num cartão, e o valor total economizado no fim. Veja [A folha](#a-folha).
 - **O login** é o mesmo da Teoria das caixas, do Fluxo de Caixa e das Escolhas da Vanessa e da Karine, com o mesmo banco (Supabase): quem já tem conta lá entra aqui com o mesmo e-mail e a mesma senha. O que o aluno escreve fica guardado na conta dele. Veja [O login e o banco](#o-login-e-o-banco).
 
 Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` e `.css` estáticos, na identidade visual da Financial Experts (a mesma da Teoria das caixas). Para rodar, basta publicar a pasta no GitHub Pages (ou abrir o `index.html` no navegador, com internet, por causa do login).
@@ -11,37 +11,39 @@ Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` 
 
 ## A folha
 
-1. **A abertura.** O título, o que fazer e, ao lado, as 3 etapas (cada uma leva até o cartão dela e ganha o selo verde quando fica completa). Embaixo, como preencher em 3 passos: a idade, as etapas, com os preços de hoje, e as economias (calculadas sozinhas).
+1. **A abertura.** O título, o que fazer e, ao lado, as 3 etapas (cada uma leva até o cartão dela e ganha o selo verde quando fica completa). Embaixo, como preencher em 3 passos: quando você pretende se aposentar, as etapas, com os preços de hoje, e as economias (calculadas sozinhas).
 
-2. **Até os 65 anos.** Antes das etapas, o aluno escreve a **idade**, e a folha calcula o **tempo investido** até os 65 anos, em anos e em meses (os períodos da conta). Do lado, a **taxa de juros**: 10% ao ano, que na conta mensal vira 0,7974% ao mês. (As folhas antigas, que guardavam "quanto falta pros 65 anos", viram a idade sozinhas ao abrir.)
+2. **Quando você pretende se aposentar?** Antes das etapas, o aluno escreve a **idade**. Do lado, dois campos que já vêm preenchidos e que ele pode mudar: a **idade para se aposentar** (65) e a **taxa de juros** ao ano (10%). Embaixo, a folha calcula o **tempo investido** até a aposentadoria, em anos e em meses (os períodos da conta), e a **taxa ao mês** equivalente (10% ao ano vira 0,7974% ao mês). Se o aluno apaga um desses dois campos, a conta usa o padrão, e o campo volta a mostrar o padrão quando ele sai dele. A taxa aceita até 100% ao ano, com vírgula ("8,5"). Os textos da página que falam da idade ou da taxa ("Investido até os 60 anos", "investido a 8,5% ao ano") acompanham o que o aluno escreve. (As folhas antigas, que guardavam "quanto falta pros 65 anos", viram a idade sozinhas ao abrir.)
 
 3. **As 3 etapas.** Um cartão por etapa, na cor dela, com a faixa da folha à esquerda ("Etapa 1", o número grande e o desenho) e os campos à direita, com os mesmos rótulos da folha original:
 
    | Etapa | Os campos |
    | --- | --- |
    | 1. Trocando uma marca (azul) | Produto, Nova marca, Consumo mensal (uma estimativa, em unidades), Preço atual → Novo preço (3 produtos) |
-   | 2. Diminuindo um hábito (dourada) | Hábito a reduzir, Frequência atual (por semana), Nova frequência (por semana), Custo médio por ocorrência |
-   | 3. Diminuindo um gasto recorrente (roxa) | Gasto recorrente, Valor mensal atual, Possível alternativa / cancelamento |
+   | 2. Diminuindo um hábito (dourada) | Hábito a reduzir, Frequência atual (por mês), Nova frequência (por mês), Custo médio por ocorrência |
+   | 3. Gasto a ser cancelado (roxa) | Gasto recorrente, Valor mensal atual |
 
-   Toda etapa termina com os **resultados**, em verde, calculados sozinhos a cada tecla: a **Economia mensal** (o aporte mensal) e o **Investido até os 65 anos**. Embaixo, a conta por extenso, pra o aluno ver de onde o número saiu. Enquanto falta alguma coisa, a caixa diz o quê.
+   Toda etapa termina com os **resultados**, em verde, calculados sozinhos a cada tecla: a **Economia mensal** (o aporte mensal) e o **Investido até os 65 anos** (ou a idade para se aposentar que o aluno escreveu). Embaixo, a conta por extenso, pra o aluno ver de onde o número saiu. Enquanto falta alguma coisa, a caixa diz o quê.
 
    | Etapa | A economia mensal |
    | --- | --- |
    | 1. Trocando uma marca | a soma, nos produtos preenchidos, de consumo × (preço atual − novo preço); cada produto mostra a conta dele embaixo |
-   | 2. Diminuindo um hábito | (frequência atual − nova frequência) × custo por ocorrência × 4 semanas (`SEMANAS`) |
-   | 3. Diminuindo um gasto recorrente | o valor mensal atual inteiro (o gasto é cancelado) |
+   | 2. Diminuindo um hábito | (frequência atual − nova frequência) × custo por ocorrência, com as frequências por mês |
+   | 3. Gasto a ser cancelado | o valor mensal atual inteiro (o gasto é cancelado) |
+
+   As folhas antigas, que contavam o hábito por semana, viram por mês sozinhas ao abrir (× 4 semanas, a conta de antes): a economia continua a mesma. A resposta da pergunta que saiu da etapa 3 ("Possível alternativa / cancelamento") não fica mais guardada.
 
    Cada campo tem a marca de preenchido (o círculo da folha), que fica verde quando o aluno escreve alguma coisa. O cartão mostra quantos campos da etapa já foram preenchidos e, com todos, vira "Etapa completa".
 
    Nos campos de dinheiro, só entram números: os pontos de milhar aparecem sozinhos enquanto o aluno digita ("1800" vira "1.800") e, ao sair do campo, o número se completa ("1.800,00"). A frequência, o consumo e a idade aceitam só algarismos.
 
-4. **O valor total economizado.** No pé da folha, como na original: a soma do que as 3 etapas viram até os 65 anos (das etapas que já têm a economia mensal), com o aporte total por mês embaixo.
+4. **O valor total economizado.** No pé da folha, como na original: a soma do que as 3 etapas viram até a aposentadoria (das etapas que já têm a economia mensal), com o aporte total por mês embaixo.
 
-**A conta** (`frontend/js/juros.js`) é a da Calculadora Financeira, com a função dela (`backend/js/finance.js`, cópia idêntica): juros compostos por período, com o aporte no fim de cada período, `VF = PMT × ((1 + i)^n − 1) / i`. O aporte é mensal, então o período é o mês: `n` = anos até os 65 × 12 e `i` = a taxa ao mês equivalente a 10% ao ano, `(1,10)^(1/12) − 1`, arredondada em 4 casas como a Calculadora Financeira aceita: **0,7974% ao mês**. Assim, digitando na Calculadora Financeira (01 Valor final) a taxa e os meses que a folha mostra, sai o mesmo valor, centavo por centavo. Por exemplo, R$ 100 por mês por 30 anos (0,7974% · 360 períodos · parcela R$ 100) dão **R$ 206.276,99** nas duas. Os valores calculados não ficam guardados: saem de novo do que o aluno escreveu toda vez.
+**A conta** (`frontend/js/juros.js`) é a da Calculadora Financeira, com a função dela (`backend/js/finance.js`, cópia idêntica): juros compostos por período, com o aporte no fim de cada período, `VF = PMT × ((1 + i)^n − 1) / i`. O aporte é mensal, então o período é o mês: `n` = anos até a idade para se aposentar × 12 e `i` = a taxa ao mês equivalente à taxa ao ano, `(1 + taxa)^(1/12) − 1`, arredondada em 4 casas como a Calculadora Financeira aceita (10% ao ano dá **0,7974% ao mês**; 8,5%, 0,6821%). Assim, digitando na Calculadora Financeira (01 Valor final) a taxa e os meses que a folha mostra, sai o mesmo valor, centavo por centavo. Por exemplo, R$ 100 por mês por 30 anos (0,7974% · 360 períodos · parcela R$ 100) dão **R$ 206.276,99** nas duas. Os valores calculados não ficam guardados: saem de novo do que o aluno escreveu toda vez.
 
-Enquanto o aluno preenche, dois medidores ficam grudados no alto: quantas etapas estão completas e quantos campos já foram preenchidos (são 23, contando a idade). Ao lado do título "A sua folha", um aviso mostra onde ela está guardada: **Salvo na sua conta**, **Salvando…** ou **Salvo só neste navegador** (com o motivo ao parar o mouse em cima).
+Enquanto o aluno preenche, dois medidores ficam grudados no alto: quantas etapas estão completas e quantos campos já foram preenchidos (são 22, contando a idade; a idade para se aposentar e a taxa não contam, porque já vêm preenchidas). Ao lado do título "A sua folha", um aviso mostra onde ela está guardada: **Salvo na sua conta**, **Salvando…** ou **Salvo só neste navegador** (com o motivo ao parar o mouse em cima).
 
-A página não tem botão de imprimir. Quem imprimir pelo menu do navegador (Ctrl+P) recebe só a folha "Se torne um milionário em 3 passos", do jeito da original, numa página A4: o título, o nome do aluno e o mês, a idade, o tempo investido e a taxa, uma caixa por etapa (com a economia mensal e o valor até os 65 anos) e o valor total no pé (com as cores do tema claro, mesmo com o tema escuro ligado).
+A página não tem botão de imprimir. Quem imprimir pelo menu do navegador (Ctrl+P) recebe só a folha "Se torne um milionário em 3 passos", do jeito da original, numa página A4: o título, o nome do aluno e o mês, a idade, a idade para se aposentar, o tempo investido e a taxa, uma caixa por etapa (com a economia mensal e o valor até a aposentadoria) e o valor total no pé (com as cores do tema claro, mesmo com o tema escuro ligado).
 
 **Apagar a folha** apaga tudo (na conta e no navegador) e começa de novo (pergunta antes).
 
@@ -86,7 +88,7 @@ O **Continuar com o Google** volta pelo mesmo endereço, então também depende 
 ## Estrutura de arquivos
 
 ```
-index.html                      a folha: abertura, a idade e o tempo até os 65 anos, as 3 etapas,
+index.html                      a folha: abertura, a idade, a aposentadoria e a taxa, as 3 etapas,
                                 o valor total e a folha impressa
 frontend/
   css/styles.css                o visual da Financial Experts (o mesmo da Teoria das
@@ -106,7 +108,7 @@ frontend/
   js/parse.js                   lê o número que o aluno digitou num campo de dinheiro
   js/mask.js                    a máscara dos campos de dinheiro: os pontos de milhar
                                 enquanto o aluno digita
-  js/juros.js                   a conta: quanto o aporte mensal vira até os 65 anos
+  js/juros.js                   a conta: quanto o aporte mensal vira até a aposentadoria
   js/sheet.js                   o estado da folha: o que o aluno escreveu, o que já foi
                                 preenchido e o guardar no navegador
   js/sync.js                    o guardar no banco (tabela worksheets)
@@ -132,10 +134,10 @@ Os ícones se mexem quando o mouse passa, quando o aluno toca neles ou quando re
 | --- | --- |
 | Os títulos, os rótulos, os exemplos e o texto de cada etapa | `LIST`, em `backend/js/etapas.js` |
 | Um campo a mais ou a menos | `rows` da etapa, em `backend/js/etapas.js` (o `id` de um campo que já existe não deve mudar: o que os alunos escreveram nele se perde) |
-| A taxa de juros (10% ao ano) | `TAXA`, em `backend/js/etapas.js` (os textos da página acompanham) |
-| O campo da idade e a idade final (65) | `IDADE` e `LIMITE`, em `backend/js/etapas.js` |
-| A conta da economia mensal de cada etapa | `economiaMarca()`, `economiaHabito()` e `economiaGasto()`, em `backend/js/etapas.js` (as semanas do mês: `SEMANAS`) |
-| A conta do valor até os 65 anos | `futuro()` e `aoMes()`, no `frontend/js/juros.js` (a fórmula é a `futureValue()` do `backend/js/finance.js`; se ela mudar na Calculadora Financeira, copie de novo) |
+| A taxa de juros que já vem preenchida (10% ao ano) e a maior aceita (100%) | `TAXA` e `TAXA_ANUAL`, em `backend/js/etapas.js`; `TAXA_MAX`, no `frontend/js/sheet-view.js` (os textos da página acompanham) |
+| O campo da idade e a idade para se aposentar que já vem preenchida (65) | `IDADE`, `LIMITE` e `APOSENTADORIA`, em `backend/js/etapas.js` |
+| A conta da economia mensal de cada etapa | `economiaMarca()`, `economiaHabito()` e `economiaGasto()`, em `backend/js/etapas.js` |
+| A conta do valor até a aposentadoria | `futuro()` e `aoMes()`, no `frontend/js/juros.js` (a fórmula é a `futureValue()` do `backend/js/finance.js`; se ela mudar na Calculadora Financeira, copie de novo) |
 | O valor total | `TOTAL`, em `backend/js/etapas.js`, e `syncContas()`, no `frontend/js/sheet-view.js` |
 | As cores das etapas | `.etapa--1`, `.etapa--2` e `.etapa--3`, no começo do `frontend/css/passos.css` |
 | Os desenhos das etapas | `troca`, `hamburguer` e `assinatura`, no `frontend/js/icons.js` |
@@ -152,7 +154,7 @@ Os ícones se mexem quando o mouse passa, quando o aluno toca neles ou quando re
 ## O que fica guardado
 
 - **A folha**, no banco (tabela `worksheets`) e no navegador, na chave `milionario-3-passos:` + o id da conta. Num computador compartilhado, cada aluno vê só a folha dele.
-- **O tema** claro ou escuro, na chave `tema` (a mesma da Teoria das caixas, do Fluxo de Caixa e das Escolhas da Vanessa e da Karine: publicados no mesmo endereço, os sistemas lembram do mesmo tema).
+- **O tema** claro ou escuro, na chave `tema` (a mesma da Teoria das caixas, do Fluxo de Caixa e das Escolhas da Vanessa e da Karine: publicados no mesmo endereço, os sistemas lembram do mesmo tema). Quem nunca trocou o tema vê o claro, mesmo com o celular ou o computador no escuro.
 - **A sessão do login**, guardada pelo próprio Supabase.
 
 Numa janela anônima (ou com o armazenamento bloqueado), tudo funciona igual; a folha continua indo pro banco.

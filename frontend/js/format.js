@@ -30,6 +30,13 @@
     return fmtRate.format(v || 0);
   }
 
+  // um número com até 2 casas, sem o "%" (o que o aluno digita na taxa):
+  // 8.5 vira "8,5" e 10, "10"
+  var fmtDec = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2, useGrouping: false });
+  function decimal(v) {
+    return fmtDec.format(v || 0);
+  }
+
   /* ============ meses ============ */
   var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
     "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -56,6 +63,7 @@
     money: money,
     percent: percent,
     rate: rate,
+    decimal: decimal,
     monthYear: monthYear,
     thisMonth: thisMonth,
     esc: esc

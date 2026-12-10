@@ -41,7 +41,7 @@
     return '<div class="auth__intro">' +
         '<p class="card__kicker intro__tag">Educação financeira</p>' +
         "<h1>Entre para preencher a sua folha.</h1>" +
-        "<p>Com a sua conta, você preenche o <strong>Milionário em 3 passos</strong>: troca uma marca, diminui um hábito e corta um gasto recorrente. " +
+        "<p>Com a sua conta, você preenche o <strong>Milionário em 3 passos</strong>: troca uma marca, diminui um hábito e cancela um gasto. " +
           "O que você escreve fica guardado na sua conta. Use o mesmo e-mail e a mesma senha dos outros sistemas da Financial Experts.</p>" +
       "</div>" +
 

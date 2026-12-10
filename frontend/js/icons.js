@@ -17,7 +17,7 @@
       '<path d="M3.6 13.4q1.2-1.6 2.4 0t2.4 0 2.4 0 2.4 0 2.4 0 2.4 0 2.4 0"/>' +
       '<rect x="3.5" y="15.1" width="17" height="2.6" rx="1.3"/>' +
       '<path d="M4.5 19.1h15v.5a1.6 1.6 0 0 1-1.6 1.6H6.1a1.6 1.6 0 0 1-1.6-1.6z"/>',
-    // 3. diminuindo um gasto recorrente: a conta que vem todo mês
+    // 3. gasto a ser cancelado: a conta que vem todo mês
     assinatura: '<path d="M10.8 16.5H4.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3.3"/><path d="M2.5 9h13M6.2 2.8v3.4M11.8 2.8v3.4"/>' +
       '<path class="ico-pips" d="M5.8 12.2h.01M9 12.2h.01M5.8 14.6h.01M9 14.6h.01"/>' +
       '<g class="ico-bag"><path d="M12.6 13.2h8.8l-.9 8.3h-7z"/><path d="M15 13.2v-1a2 2 0 0 1 4 0v1"/>' +

@@ -5,8 +5,8 @@
 
 /* O tom de cada etapa: --c (o texto), --cs (o fundo) e --cb (o desenho e as
    faixas). A 1 é azul, a 2 dourada e a 3 roxa; o verde fica com os
-   resultados (a economia mensal, que o aluno calcula, e o valor até os 65
-   anos, que a folha calcula). */
+   resultados (a economia mensal e o valor até a aposentadoria, que a
+   folha calcula). */
 .etapa--1,.ekey--1{--c:var(--curto);--cs:var(--curto-soft);--cb:var(--curto-box)}
 .etapa--2,.ekey--2{--c:var(--medio);--cs:var(--medio-soft);--cb:var(--medio-box)}
 .etapa--3,.ekey--3{--c:var(--violet);--cs:var(--violet-soft);--cb:var(--violet)}
@@ -50,9 +50,10 @@
 .savestate[data-state="local"]{border-color:color-mix(in srgb,var(--warm) 45%,var(--line));color:color-mix(in srgb,var(--warm) 75%,var(--ink));cursor:help}
 .savestate:is([data-state="saving"],[data-state="loading"]) .ico-hands{animation:ico-spin 1.2s linear infinite}
 
-/* ---------- Até os 65 anos ---------- */
-/* Antes das etapas: o que é o prazo, e ao lado quanto falta e a taxa (no
-   celular, um embaixo do outro). */
+/* ---------- Quando você pretende se aposentar ---------- */
+/* Antes das etapas: o que é o prazo; embaixo, a idade, a idade de se
+   aposentar e a taxa, e as duas contas (o tempo investido e a taxa ao
+   mês). */
 .pprazo{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:16px 28px;margin-bottom:16px;padding:20px 22px;border-top:4px solid var(--amber)}
 .pprazo__title{font-size:clamp(19px,2.2vw,22px);line-height:1.2}
 .pprazo__lead{margin-top:4px;max-width:58ch;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
@@ -88,11 +89,10 @@
 .frow--1{grid-template-columns:minmax(0,1fr)}
 .frow--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frow--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* um valor e um texto lado a lado ("Valor mensal atual" e "Possível
-   alternativa"): o texto fica com mais espaço (no celular, um embaixo do
-   outro) */
+/* um texto e um valor lado a lado ("Gasto recorrente" e "Valor mensal
+   atual"): o texto fica com mais espaço (no celular, um embaixo do outro) */
 @media (min-width:561px){
-  .frow--2:has(> .ffield--money:first-child + .ffield--text){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .frow--2:has(> .ffield--text:first-child + .ffield--money){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 }
 /* Um produto: o nome, a marca nova e o consumo em cima; os dois preços
    embaixo, com a seta entre eles. As colunas acertam as larguras: a marca
@@ -134,9 +134,9 @@
 /* 16px: menos que isso, o iPhone dá zoom na tela ao tocar no campo */
 .fbox__input{flex:1;min-width:0;width:100%;height:100%;padding:0 10px;border:0;border-radius:inherit;background:transparent;font-family:var(--ff-body);font-size:16px;color:var(--ink);outline:none}
 .fbox__input::placeholder{font-size:14px;color:var(--muted);opacity:.75}
-.ffield:is(.ffield--money,.ffield--count) .fbox__input{font-family:var(--ff-mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.ffield:is(.ffield--money,.ffield--count) .fbox__input::placeholder{font-family:var(--ff-body);font-weight:400}
-.ffield--count .fbox__input{padding-right:6px}
+.ffield:is(.ffield--money,.ffield--count,.ffield--rate) .fbox__input{font-family:var(--ff-mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.ffield:is(.ffield--money,.ffield--count,.ffield--rate) .fbox__input::placeholder{font-family:var(--ff-body);font-weight:400}
+.ffield:is(.ffield--count,.ffield--rate) .fbox__input{padding-right:6px}
 /* os campos de texto crescem pra baixo quando a resposta não cabe numa
    linha (o sheet-view.js acerta a altura); com uma linha, ficam da altura
    dos outros */
@@ -144,7 +144,7 @@
 textarea.fbox__input{display:block;height:auto;padding:10px;line-height:1.3;resize:none;overflow:hidden}
 .ffield--result .fbox{border-color:color-mix(in srgb,var(--accent-ink) 45%,var(--line-strong))}
 
-/* o que a folha calcula (o valor até os 65 anos) ou só mostra (a taxa): a
+/* o que a folha calcula (o valor até a aposentadoria, a taxa ao mês): a
    caixa verde, sem campo e sem a marca; enquanto falta alguma coisa pra
    conta, ela diz o quê */
 .ffield--calc .fbox{border-color:color-mix(in srgb,var(--accent-ink) 30%,var(--line));background:color-mix(in srgb,var(--accent-ink) 9%,var(--surface))}
@@ -161,7 +161,7 @@ textarea.fbox__input{display:block;height:auto;padding:10px;line-height:1.3;resi
 
 /* ---------- O valor total ---------- */
 /* Como o pé da folha: a faixa "Valor total economizado" e, embaixo, a
-   caixa grande, com a soma do que as 3 etapas viram até os 65 anos. */
+   caixa grande, com a soma do que as 3 etapas viram até a aposentadoria. */
 .ptotal{margin-top:20px;overflow:hidden;border-color:color-mix(in srgb,var(--accent-ink) 40%,var(--line))}
 .ptotal__bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;background:linear-gradient(90deg,#272259,#3A338A);font-family:var(--ff-display);font-weight:700;font-size:16px;letter-spacing:.06em;line-height:1.3;text-align:center;text-transform:uppercase;color:#fff}
 [data-theme="dark"] .ptotal__bar{background:linear-gradient(90deg,var(--line),var(--line-strong))}
@@ -259,6 +259,7 @@ textarea.fbox__input{display:block;height:auto;padding:10px;line-height:1.3;resi
   /* o prazo e a taxa, embaixo do nome: o rótulo do lado da caixa, pra a
      folha caber numa página */
   .psheet__prazo{margin-top:3.5mm}
+  .psheet__prazo + .psheet__prazo{margin-top:2mm}
   .psheet__prazo .psheet__field{display:flex;align-items:center;gap:2mm}
   .psheet__prazo .psheet__label{flex:none}
   .psheet__prazo .psheet__fill{flex:1;margin-top:0}

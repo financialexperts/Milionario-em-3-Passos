@@ -5,7 +5,7 @@
 
   // O estado da folha "Se torne um milionário em 3 passos": o que o aluno
   // escreveu em cada campo. Não toca no DOM e não faz conta nenhuma: só
-  // guarda o que o aluno escreve (as economias e o valor até os 65 anos
+  // guarda o que o aluno escreve (as economias e o valor até a aposentadoria
   // saem disso, no etapas.js e no juros.js, e não ficam guardados). Aqui ficam também o que já foi
   // preenchido (pras marcas de preenchido e os medidores) e o guardar no
   // navegador; o guardar no banco é o sync.js.
@@ -27,19 +27,28 @@
   function get(id) { return data[id] || ""; }
   function filled(id) { return get(id).trim() !== ""; }
 
+  // as folhas de antes contavam o hábito por semana, e o mês valia 4
+  // semanas; agora ele é por mês: { id antigo: o id novo }
+  var HABITO_SEMANA = { habito_frequencia: "habito_mes", habito_nova: "habito_nova_mes" };
+
   // o que serve de um texto guardado: só os campos que existem, e no tamanho
   // de cada um
   function clean(src) {
     var out = {};
     if (!src || typeof src !== "object") return out;
+    src = Object.assign({}, src);
     // as folhas de antes guardavam quanto faltava pros 65 anos ("anos_65");
     // agora a folha pede a idade e faz a conta: uma vira a outra
     var faltava = parseInt(src.anos_65, 10);
     if (!src[Etapas.idade.id] && faltava > 0 && faltava < Etapas.limite) {
-      src = Object.assign({}, src);
       src[Etapas.idade.id] = String(Etapas.limite - faltava);
     }
-    Etapas.allIds().forEach(function (id) {
+    // o hábito por semana vira por mês (× 4): a economia continua a mesma
+    Object.keys(HABITO_SEMANA).forEach(function (antigo) {
+      var vezes = parseInt(src[antigo], 10);
+      if (!src[HABITO_SEMANA[antigo]] && vezes >= 0) src[HABITO_SEMANA[antigo]] = String(vezes * 4);
+    });
+    Etapas.storedIds().forEach(function (id) {
       var v = src[id];
       if (typeof v !== "string" && typeof v !== "number") return;
       v = String(v).slice(0, Etapas.field(id).max);
@@ -99,8 +108,9 @@
     };
   }
 
-  // já tem alguma coisa escrita? (pra perguntar antes de apagar tudo)
-  function started() { return Etapas.allIds().some(filled); }
+  // já tem alguma coisa escrita (ou um ajuste mudado)? (pra perguntar antes
+  // de apagar tudo)
+  function started() { return Etapas.storedIds().some(filled); }
 
   /* ============ guardar no navegador ============ */
   // Pode não ter como guardar (janela anônima, navegador que bloqueia): aí a

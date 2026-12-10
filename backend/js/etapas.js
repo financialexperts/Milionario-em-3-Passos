@@ -2,31 +2,38 @@
   "use strict";
 
   // As 3 etapas da folha "Se torne um milionário em 3 passos", na ordem da
-  // folha, a idade do aluno (antes delas), a taxa de juros e o valor total
-  // economizado no fim. A tela (sheet-view.js), a folha impressa e o que
-  // fica guardado (sheet.js) leem daqui, então os títulos, os rótulos, os
-  // exemplos e as contas de cada etapa mudam aqui.
+  // folha, o que vem antes delas (a idade do aluno, a idade em que ele
+  // pretende se aposentar e a taxa de juros) e o valor total economizado no
+  // fim. A tela (sheet-view.js), a folha impressa e o que fica guardado
+  // (sheet.js) leem daqui, então os títulos, os rótulos, os exemplos e as
+  // contas de cada etapa mudam aqui.
+  //
+  // O tempo da folha é o mês: o consumo, a frequência do hábito, a economia
+  // e o aporte são todos por mês (a conta de juros também é mensal).
   //
   // Cada etapa: key (o nome no código), num, title, icon (o desenho, em
   // icons.js), lead (o que o aluno faz nela), rows (as linhas da folha) e
   // economia(n), a conta da economia mensal (veja "as economias", embaixo).
   // Cada linha: kind ("produto", "linha" ou "resultado", o jeito de pôr os
   // campos lado a lado) e fields. O resultado não tem campo: só o que a
-  // folha calcula (a economia mensal e quanto ela vira até os 65 anos).
+  // folha calcula (a economia mensal e quanto ela vira até a aposentadoria).
   //
   // Cada campo: id (a chave no que fica guardado: não mude depois que os
   // alunos começarem, senão o que eles escreveram se perde), label, hint (o
-  // pedaço do rótulo em letra normal, como "(por semana)"), sr (o resto do
+  // pedaço do rótulo em letra normal, como "(por mês)"), sr (o resto do
   // rótulo pra quem usa leitor de tela, quando o rótulo se repete: "Preço
-  // atual do produto 2"), type ("text", "money" ou "count"), placeholder,
-  // max (quantas letras cabem) e:
+  // atual do produto 2"), type ("text", "money", "count" ou "rate", a taxa
+  // em %), placeholder, max (quantas letras cabem) e:
   //   arrow:  a seta "→" antes do campo ("Preço atual → Novo preço")
-  //   unit:   a palavra depois do número, nos campos "count"
+  //   unit:   a palavra depois do número, nos campos "count" e "rate"
+  //   padrao: nos ajustes (a idade de se aposentar e a taxa), o valor que o
+  //           campo já traz; vazio, a conta usa ele
+  //
+  // Nos rótulos, {limite} vira a idade em que o aluno pretende se aposentar
+  // (e acompanha quando ele muda).
 
-  // quantas semanas a folha conta num mês (a conta do hábito)
-  var SEMANAS = 4;
-
-  // a idade em que os aportes param: até lá o dinheiro fica investido
+  // a idade em que os aportes param, se o aluno não mudar: até lá o dinheiro
+  // fica investido
   var LIMITE = 65;
 
   function produto(n, ex) {
@@ -45,14 +52,14 @@
   }
 
   // o fim de cada etapa: a economia por mês (o aporte mensal) e quanto ela
-  // vira até os 65 anos. As duas a folha calcula sozinha.
+  // vira até a aposentadoria. As duas a folha calcula sozinha.
   function economia(key) {
     return {
       kind: "resultado",
       fields: [],
       calcs: [
         { id: key + "_mensal", label: "Economia mensal", hint: "(o seu aporte)", icon: "calendario" },
-        { id: key + "_65", label: "Investido até os " + LIMITE + " anos", icon: "cofrinho" }
+        { id: key + "_valor", label: "Investido até os {limite} anos", icon: "cofrinho" }
       ]
     };
   }
@@ -99,22 +106,21 @@
     return { valor: soma, conta: partes.length > 1 ? partes.join(" + ") + " = " + money(soma) + " por mês" : "" };
   }
 
-  // o hábito: (vezes por semana hoje − vezes por semana depois) × custo de
-  // cada vez × 4 semanas
+  // o hábito: (vezes por mês hoje − vezes por mês depois) × custo de cada vez
   function economiaHabito(n) {
-    var atual = n("habito_frequencia"), nova = n("habito_nova"), custo = n("habito_custo");
+    var atual = n("habito_mes"), nova = n("habito_nova_mes"), custo = n("habito_custo");
     if (atual === null || nova === null || custo === null) {
       return { valor: null, falta: "Preencha a frequência atual, a nova e o custo" };
     }
     if (nova > atual) return { valor: null, falta: "A nova frequência precisa ser menor que a atual" };
-    var valor = (atual - nova) * custo * SEMANAS;
+    var valor = (atual - nova) * custo;
     return {
       valor: valor,
-      conta: "(" + atual + " − " + nova + ") vezes por semana × " + money(custo) + " × " + SEMANAS + " semanas = " + money(valor) + " por mês"
+      conta: "(" + atual + " − " + nova + ") vezes por mês × " + money(custo) + " = " + money(valor) + " por mês"
     };
   }
 
-  // o gasto recorrente: cancelando, a economia é o valor mensal inteiro
+  // o gasto a ser cancelado: cancelando, a economia é o valor mensal inteiro
   function economiaGasto(n) {
     var valor = n("gasto_valor");
     if (valor === null) return { valor: null, falta: "Preencha o valor mensal atual" };
@@ -141,7 +147,7 @@
       num: 2,
       title: "Diminuindo um hábito",
       icon: "hamburguer",
-      lead: "Escolha um hábito que pesa no bolso porque se repete toda semana, como o lanche fora ou o delivery: quantas vezes por semana ele acontece hoje, quantas vezes vai passar a acontecer e quanto custa cada vez. O mês conta como " + SEMANAS + " semanas.",
+      lead: "Escolha um hábito que pesa no bolso porque se repete, como o lanche fora ou o delivery: quantas vezes por mês ele acontece hoje, quantas vezes vai passar a acontecer e quanto custa cada vez.",
       rows: [
         {
           kind: "linha",
@@ -152,8 +158,8 @@
         {
           kind: "linha",
           fields: [
-            { id: "habito_frequencia", label: "Frequência atual", hint: "(por semana)", type: "count", unit: "vezes", max: 3 },
-            { id: "habito_nova", label: "Nova frequência", hint: "(por semana)", type: "count", unit: "vezes", max: 3 },
+            { id: "habito_mes", label: "Frequência atual", hint: "(por mês)", type: "count", unit: "vezes", max: 3 },
+            { id: "habito_nova_mes", label: "Nova frequência", hint: "(por mês)", type: "count", unit: "vezes", max: 3 },
             { id: "habito_custo", label: "Custo médio por ocorrência", type: "money" }
           ]
         },
@@ -164,21 +170,15 @@
     {
       key: "gasto",
       num: 3,
-      title: "Diminuindo um gasto recorrente",
+      title: "Gasto a ser cancelado",
       icon: "assinatura",
       lead: "Escolha uma conta que vem todo mês, como uma assinatura ou um serviço, e cancele: a economia é o valor mensal inteiro.",
       rows: [
         {
           kind: "linha",
           fields: [
-            { id: "gasto_nome", label: "Gasto recorrente", hint: "(ex.: assinatura, serviço)", type: "text", placeholder: "Ex.: streaming, academia, plano do celular" }
-          ]
-        },
-        {
-          kind: "linha",
-          fields: [
-            { id: "gasto_valor", label: "Valor mensal atual", type: "money" },
-            { id: "gasto_alternativa", label: "Possível alternativa / cancelamento", type: "text", placeholder: "Ex.: cancelar, um plano mais barato" }
+            { id: "gasto_nome", label: "Gasto recorrente", hint: "(ex.: assinatura, serviço)", type: "text", placeholder: "Ex.: streaming, academia, plano do celular" },
+            { id: "gasto_valor", label: "Valor mensal atual", type: "money" }
           ]
         },
         economia("gasto")
@@ -187,19 +187,34 @@
     }
   ];
 
-  // a idade do aluno: quanto falta pros 65 anos é o tempo que os aportes
-  // ficam investidos (o primeiro campo da folha, antes das etapas)
+  // a idade do aluno: quanto falta até a idade em que ele pretende se
+  // aposentar é o tempo que os aportes ficam investidos (o primeiro campo da
+  // folha, antes das etapas)
   var IDADE = { id: "idade", label: "Sua idade", type: "count", unit: "anos", max: 2 };
 
-  // a taxa de juros dos aportes, ao ano: 10%
+  // a taxa de juros dos aportes, ao ano, se o aluno não mudar: 10%
   var TAXA = 0.10;
 
+  // Os ajustes da conta, ao lado da idade: com quantos anos o aluno pretende
+  // se aposentar e a taxa de juros ao ano. Já vêm preenchidos (padrao, o
+  // LIMITE e a TAXA de cima) e o aluno pode mudar os dois. Ficam guardados
+  // na folha dele, mas não contam nos campos preenchidos (sempre têm valor).
+  var APOSENTADORIA = {
+    id: "aposentadoria", label: "Idade para se aposentar", hint: "(padrão: " + LIMITE + ")",
+    type: "count", unit: "anos", max: 2, padrao: String(LIMITE)
+  };
+  var TAXA_ANUAL = {
+    id: "taxa_anual", label: "Taxa de juros", hint: "(ao ano)",
+    type: "rate", unit: "%", max: 6, padrao: String(Math.round(TAXA * 1e4) / 100).replace(".", ",")
+  };
+  var AJUSTES = [APOSENTADORIA, TAXA_ANUAL];
+
   // o valor total economizado, no pé da folha: a soma do que as 3 etapas
-  // viram até os 65 anos (a folha calcula; não fica guardado)
+  // viram até a aposentadoria (a folha calcula; não fica guardado)
   var TOTAL = { label: "Valor total economizado" };
 
   // quantas letras cabem em cada tipo de campo, quando o campo não diz
-  var MAX = { text: 60, money: 16, count: 3 };
+  var MAX = { text: 60, money: 16, count: 3, rate: 6 };
 
   /* ============ os campos ============ */
   var byId = {};
@@ -218,8 +233,12 @@
     });
   });
   byId[IDADE.id] = IDADE;
+  AJUSTES.forEach(function (f) { byId[f.id] = f; });
 
+  // os campos que o aluno preenche (os medidores contam estes) e tudo o que
+  // fica guardado (eles e os ajustes)
   var ALL = LIST.reduce(function (ids, e) { return ids.concat(ofEtapa[e.key]); }, [IDADE.id]);
+  var STORED = ALL.concat(AJUSTES.map(function (f) { return f.id; }));
 
   function byKey(key) {
     return LIST.filter(function (e) { return e.key === key; })[0] || null;
@@ -228,14 +247,17 @@
   global.Etapas = {
     list: LIST,
     idade: IDADE,
+    aposentadoria: APOSENTADORIA,
+    taxaAnual: TAXA_ANUAL,
+    ajustes: AJUSTES,
     limite: LIMITE,
-    semanas: SEMANAS,
     taxa: TAXA,
     total: TOTAL,
     byKey: byKey,
     economiaProduto: economiaProduto,
     field: function (id) { return byId[id] || null; },
     idsOf: function (key) { return ofEtapa[key] || []; },
-    allIds: function () { return ALL; }
+    allIds: function () { return ALL; },
+    storedIds: function () { return STORED; }
   };
 })(window);

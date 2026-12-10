@@ -4,7 +4,7 @@
   // Lê o número que o aluno digitou numa célula de dinheiro, do jeito
   // brasileiro ("1.800,00", "1800", "R$ 1.800"). Serve pra completar o
   // número quando o aluno sai da célula ("1.800" vira "1.800,00") e pra ler
-  // a economia mensal, que vira o aporte da conta dos 65 anos (juros.js).
+  // a economia mensal, que vira o aporte da conta até a aposentadoria (juros.js).
   //
   // Devolve o número, ou null quando não tem nada ou não deu pra entender.
 

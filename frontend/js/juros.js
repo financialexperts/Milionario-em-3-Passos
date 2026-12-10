@@ -1,15 +1,15 @@
 (function (global) {
   "use strict";
 
-  // A conta da folha: quanto a economia mensal de uma etapa vira até os 65
-  // anos. É a mesma conta da Calculadora Financeira (backend/js/finance.js,
+  // A conta da folha: quanto a economia mensal de uma etapa vira até a
+  // aposentadoria. É a mesma conta da Calculadora Financeira (backend/js/finance.js,
   // cópia idêntica da de lá): juros compostos por período, com o aporte no
   // fim de cada período,
   //
   //     VF = PMT · ((1 + i)^n − 1) / i
   //
   // O aporte é mensal, então o período é o mês: i é a taxa ao mês e n, o
-  // número de meses (anos × 12). A taxa da folha é ao ano (10%); ao mês,
+  // número de meses (anos × 12). A taxa da folha é ao ano (10%, se o aluno não mudar); ao mês,
   // vale a equivalente em juros compostos, (1 + 10%)^(1/12) − 1 = 0,7974%
   // (12 meses a 0,7974% rendem os mesmos 10%). Ela é arredondada em 4 casas,
   // como a Calculadora Financeira aceita: com a taxa e os meses que a folha
