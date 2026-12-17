@@ -37,14 +37,40 @@
       '<p class="authsep" aria-hidden="true">ou</p>';
   }
 
-  function markup() {
-    return '<div class="auth__intro">' +
-        '<p class="card__kicker intro__tag">Educação financeira</p>' +
-        "<h1>Entre para preencher a sua folha.</h1>" +
-        "<p>Com a sua conta, você preenche o <strong>Milionário em 3 passos</strong>: troca uma marca, diminui um hábito e cancela um gasto. " +
-          "O que você escreve fica guardado na sua conta. Use o mesmo e-mail e a mesma senha dos outros sistemas da Financial Experts.</p>" +
-      "</div>" +
+  // A capa, do lado do cartão: o nome do sistema, um título, uma frase e as
+  // imagens (duas telas de verdade, no claro e no escuro, e uma figura). Cada
+  // página diz os seus no <section id="view-auth">: data-tag, data-title,
+  // data-text e data-capa (o começo do nome dos arquivos de
+  // frontend/img/login/). O visual é o login.css.
+  function capa(container) {
+    function dado(nome) {
+      return (container.getAttribute("data-" + nome) || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    }
+    var base = "frontend/img/login/" + dado("capa");
+    function img(cls, fim, h) {
+      return '<img class="' + cls + '" src="' + base + fim + '.webp" alt=""' +
+        (h ? ' width="340" height="' + h + '"' : "") + ' loading="lazy" decoding="async">';
+    }
+    function fone(n, h) {
+      return '<div class="capa__fone capa__fone--' + n + '"><div class="capa__tela">' +
+        img("capa__claro", "-" + n + "-claro", h) + img("capa__escuro", "-" + n + "-escuro", h) +
+        "</div></div>";
+    }
+    return '<div class="auth__intro capa">' +
+        '<div class="capa__texto">' +
+          '<p class="capa__tag">' + dado("tag") + "</p>" +
+          "<h1>" + dado("title") + "</h1>" +
+          '<p class="capa__sub">' + dado("text") + "</p>" +
+        "</div>" +
+        (dado("capa") ? '<div class="capa__arte" aria-hidden="true">' +
+          img("capa__figura", "-figura") + fone(2, 560) + fone(1, 660) +
+        "</div>" : "") +
+      "</div>";
+  }
 
+  function markup(container) {
+    return capa(container) +
       '<div class="card auth__card">' +
         '<div class="authtabs" role="tablist" aria-label="Escolha entrar ou criar conta">' +
           '<button class="authtab glass" role="tab" id="tab-login" aria-controls="pane-login" aria-selected="true" type="button">Entrar</button>' +
@@ -97,6 +123,8 @@
             '<button class="btn btn--primary glass" type="submit" id="newpass-submit">Salvar nova senha</button>' +
           "</div>" +
         "</form>" +
+
+        '<p class="auth__nota">A mesma conta vale em todos os sistemas da Financial Experts.</p>' +
       "</div>";
   }
 
@@ -158,7 +186,7 @@
   }
 
   function mount(container) {
-    container.innerHTML = markup();
+    container.innerHTML = markup(container);
 
     document.getElementById("tab-login").addEventListener("click", function () { clearMsgs(); showPane("login"); });
     document.getElementById("tab-signup").addEventListener("click", function () { clearMsgs(); showPane("signup"); });

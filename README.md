@@ -58,6 +58,8 @@ A página abre numa tela de **Entrar / Criar conta**, a mesma da Teoria das caix
 - **Esqueceu a senha?** manda um link pro e-mail, que volta pra esta página.
 - **Sair** volta pra tela de entrar.
 
+A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam nos `data-*` do `<section id="view-auth">`, no `index.html`, e as imagens, em `frontend/img/login/`: `passos-…` (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
+
 ### A tabela das folhas
 
 A folha de cada aluno fica na tabela **`worksheets`**, no mesmo Supabase (já criada): uma linha por aluno e por folha, separadas pela coluna `sheet` (aqui, `milionario-3-passos`), do mesmo jeito que a `game_scores` separa os jogos. Outra folha preenchível dos sistemas pode usar a mesma tabela, com outro nome em `sheet`.
@@ -94,6 +96,9 @@ frontend/
   css/styles.css                o visual da Financial Experts (o mesmo da Teoria das
                                 caixas): cores, cartões, botões, medidores e o login
   css/passos.css                o visual que é só desta folha, e a folha impressa
+  css/login.css                 a tela de entrar (a mesma em todos os sistemas)
+  img/login/                    as imagens da capa da tela de entrar
+  img/link-*.jpg                a imagem da prévia do link (WhatsApp)
   img/                          logos e favicon
   js/config.js                  o projeto Supabase do login (o mesmo dos outros sistemas)
   js/supabaseClient.js          liga o cliente do Supabase
@@ -146,7 +151,8 @@ Os ícones se mexem quando o mouse passa, quando o aluno toca neles ou quando re
 | A tabela e o nome da folha no banco | `TABLE` e `SHEET`, no `frontend/js/sync.js` |
 | Quanto esperar depois da última tecla pra mandar pro banco | `WAIT`, no `frontend/js/sync.js` |
 | **Login:** o projeto Supabase | `frontend/js/config.js` |
-| Os textos da tela de entrar e as mensagens de erro | `markup()` e `friendlyError()`, no `frontend/js/auth.js` |
+| Os textos da capa da tela de entrar | `data-tag`, `data-title` e `data-text`, no `<section id="view-auth">` do `index.html` |
+| Os campos e as mensagens de erro da tela de entrar | `markup()` e `friendlyError()`, no `frontend/js/auth.js` (cópia idêntica em 6 sistemas) |
 | Os textos fixos (título, como preencher, rodapé) | o `index.html` |
 
 ---

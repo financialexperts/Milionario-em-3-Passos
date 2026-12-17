@@ -24,7 +24,7 @@
 .ekey__tile{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--surface);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cb) 30%,transparent)}
 .ekey__tile .ico{width:26px;height:26px}
 .ekey__text{display:flex;flex-direction:column;min-width:0}
-.ekey__num{font-family:var(--ff-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.ekey__num{font-family:var(--ff-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 78%,var(--ink))}
 .ekey__name{font-family:var(--ff-display);font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.25}
 /* etapa completa: o selo verde no quadrinho */
 .ekey.is-done .ekey__tile::after{content:"";position:absolute;right:-6px;bottom:-6px;width:18px;height:18px;border-radius:50%;border:2px solid var(--cs);background:var(--accent) var(--badge-check) center/10px no-repeat;animation:badge-pop .45s var(--spring)}
@@ -64,7 +64,7 @@
 .etapas{display:grid;gap:16px}
 .etapa{display:grid;grid-template-columns:170px minmax(0,1fr);overflow:hidden;border-top:4px solid var(--cb);scroll-margin-top:calc(var(--header-h) + 100px)}
 .etapa__side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:22px 14px;border-right:1px solid color-mix(in srgb,var(--cb) 28%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--cb) 16%,var(--surface)),color-mix(in srgb,var(--cb) 5%,var(--surface)));text-align:center}
-.etapa__kicker{font-family:var(--ff-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.etapa__kicker{font-family:var(--ff-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 78%,var(--ink))}
 /* o número grande da folha, só no contorno */
 .etapa__num{font-family:var(--ff-display);font-weight:700;font-size:76px;line-height:1;letter-spacing:-.03em;color:color-mix(in srgb,var(--cb) 16%,transparent);-webkit-text-stroke:2px color-mix(in srgb,var(--cb) 75%,transparent)}
 .etapa__art{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-top:10px;border-radius:20px;background:var(--surface);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cb) 28%,transparent),var(--shadow-sm)}
